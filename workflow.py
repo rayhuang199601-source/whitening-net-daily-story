@@ -116,7 +116,7 @@ def bootstrap_meta_token() -> None:
     permissions = raw.get("permissions", "")
     granted = {p for p in (permissions.split(",") if isinstance(permissions, str) else permissions) if p}
     expected = {"instagram_business_basic", "instagram_business_content_publish"}
-    if granted and granted != expected:
+    if granted and not expected <= granted:
         raise RuntimeError("Instagram 授權權限與預期不符")
     short_token = raw.get("access_token")
     if not short_token:
